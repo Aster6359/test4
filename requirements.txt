@@ -1,0 +1,7 @@
+torch>=2.3
+numpy>=1.26
+pyarrow>=18
+transformers>=4.46
+sentencepiece>=0.2
+matplotlib>=3.8
+scikit-learn>=1.5
