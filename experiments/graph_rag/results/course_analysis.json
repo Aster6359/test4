@@ -9,6 +9,14 @@
  "mean_reader_h_forest": 0.9709240958644609,
  "mean_reader_h_reduction": 0.03773534422366723,
  "gold_in_hypotheses_rate": 0.688,
+ "forest_edges_answer_changed": 120,
+ "forest_edges_em_drop": 50,
+ "forest_edges_key_and_answer_changed": 55,
+ "forest_edges_key_but_answer_same": 77,
+ "forest_edges_answer_changed_not_key": 65,
+ "forest_edges_neither": 149,
+ "path_edges_answer_changed": 170,
+ "path_edges_em_drop": 54,
  "by_answer_correct": {
   "0": {
    "n": 958,

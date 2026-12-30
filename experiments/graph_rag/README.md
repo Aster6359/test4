@@ -33,7 +33,7 @@
 | `m1_m2.py` | 在留出集上选句、生成 T5 回答、评价 |
 | `m0.py` | 候选池召回实验 |
 | `compare_results.py` | 合并报告基线与图方法结果，计算配对 Bootstrap |
-| `edge_analysis.py` | 用同一冻结 T5 计算阅读器条件熵、逐边删除和逐跳信息增益 |
+| `edge_analysis.py` | 用同一冻结 T5 计算阅读器条件熵、逐边删除、答案级删除（EM/F1）和逐跳信息增益 |
 | `course_metrics.py` | 计算课程要求的支持事实 F1、路径长度、Token、冗余率等指标 |
 | `course_analysis.py` | 汇总代理 $F_z$ 与 reader 熵的相关性及分组统计 |
 | `build_cases.py` | 导出两条路径案例 |

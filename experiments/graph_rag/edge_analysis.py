@@ -15,9 +15,10 @@ import ast
 import csv
 import json
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
+import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 from build_channels import score_texts
@@ -34,6 +35,28 @@ def softmax(v):
 def entropy_of_logps(logps):
     p = softmax(logps)
     return float(-np.sum(p * np.log2(np.clip(p, 1e-30, 1.0))))
+
+
+def ans_metrics(pred, gold):
+    pred, gold = norm(pred), norm(gold)
+    em = int(pred == gold)
+    a, b = pred.split(), gold.split()
+    if not em and {pred, gold} & {"yes", "no", "noanswer"}:
+        return em, 0.0
+    hits = sum((Counter(a) & Counter(b)).values())
+    return em, 2 * hits / (len(a) + len(b)) if hits else 0.0
+
+
+def generate_answers(tok, model, texts, batch=20):
+    out = []
+    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
+        for start in range(0, len(texts), batch):
+            chunk = texts[start:start + batch]
+            inp = tok(chunk, padding=True, truncation=False, return_tensors="pt").to("cuda")
+            assert inp.input_ids.size(1) <= 192
+            y = model.generate(**inp, max_new_tokens=32, num_beams=1, do_sample=False)
+            out.extend(tok.batch_decode(y, skip_special_tokens=True))
+    return out
 
 
 def path_list(selected, parents):
@@ -123,6 +146,25 @@ def main():
         H_forest = H[tuple(sorted(sel))]
         gold_in_hyps = int(norm(g["answer"]) in {norm(h) for h in hyps})
 
+        # Answer-level counterfactual inputs: full forest, forest-minus-child,
+        # full path, and path-minus-child.  These are deliberately separate
+        # from the entropy-only prefix inputs.
+        answer_subsets = {tuple(sorted(sel))}
+        for i in sel:
+            if parents[i] >= 0:
+                answer_subsets.add(tuple(sorted(j for j in sel if j != i)))
+        for path in paths:
+            answer_subsets.add(tuple(sorted(path)))
+            for tpos in range(2, len(path) + 1):
+                answer_subsets.add(tuple(sorted(j for j in path if j != path[tpos - 1])))
+        answer_subsets = sorted(answer_subsets)
+        answer_texts = [prompt(r["q"], [nodes[i] for i in subset]) for subset in answer_subsets]
+        answer_values = generate_answers(tok, reader, answer_texts)
+        A = dict(zip(answer_subsets, answer_values))
+        gold_answer = g["answer"]
+        full_answer = A[tuple(sorted(sel))]
+        full_em, full_f1 = ans_metrics(full_answer, gold_answer)
+
         # Per-question metrics.
         recall = float(row["recall"])
         precision = float(row["precision"])
@@ -157,6 +199,8 @@ def main():
                 fz_prefix.append(fz_cache[tuple(sorted(path[:tpos]))])
             reader_gains = [h_prefix[i - 1] - h_prefix[i] for i in range(1, L + 1)]
             proxy_gains = [fz_prefix[i] - fz_prefix[i - 1] for i in range(1, L + 1)]
+            path_answer = A[tuple(sorted(path))]
+            path_em, path_f1 = ans_metrics(path_answer, gold_answer)
             for tpos, node in enumerate(path, start=1):
                 hop_rows.append({
                     "id": qid, "path_id": pid, "hop": tpos, "node": node,
@@ -175,6 +219,8 @@ def main():
                 child = path[tpos - 1]
                 subset = tuple(sorted(j for j in path if j != child))
                 h_after = H[subset]
+                after_answer = A[subset]
+                after_em, after_f1 = ans_metrics(after_answer, gold_answer)
                 edge_rows.append({
                     "scope": "path", "id": qid, "path_id": pid, "hop": tpos - 1,
                     "parent": path[tpos - 2], "child": child,
@@ -184,6 +230,13 @@ def main():
                     "reader_h_before": h_prefix[-1],
                     "reader_h_after": h_after,
                     "delta_h": h_after - h_prefix[-1],
+                    "answer_before": path_answer,
+                    "answer_after": after_answer,
+                    "em_before": path_em, "em_after": after_em,
+                    "f1_before": path_f1, "f1_after": after_f1,
+                    "answer_changed": int(after_answer != path_answer),
+                    "delta_em": after_em - path_em,
+                    "delta_f1": after_f1 - path_f1,
                     "answer_em": int(row["em"]),
                 })
             path_rows.append({
@@ -191,6 +244,7 @@ def main():
                 "reader_h_full": h_prefix[-1], "reader_gain_total": h_prefix[0] - h_prefix[-1],
                 "proxy_fz_full": fz_prefix[-1], "proxy_gain_total": fz_prefix[-1],
                 "support_hits": int(sum(int(y[i]) for i in path)),
+                "answer": path_answer, "answer_em_path": path_em, "answer_f1_path": path_f1,
                 "answer_em": int(row["em"]), "answer_f1": float(row["f1"]),
                 "question_length": len(sel),
             })
@@ -202,6 +256,8 @@ def main():
                 continue
             subset = tuple(sorted(j for j in sel if j != i))
             h_after = H[subset]
+            after_answer = A[subset]
+            after_em, after_f1 = ans_metrics(after_answer, gold_answer)
             edge_rows.append({
                 "scope": "forest", "id": qid, "path_id": -1, "hop": -1,
                 "parent": parents[i], "child": i,
@@ -209,7 +265,14 @@ def main():
                 "child_sent_idx": nodes[i][1], "child_support": int(y[i]),
                 "path_len": -1,
                 "reader_h_before": H_forest, "reader_h_after": h_after,
-                "delta_h": h_after - H_forest, "answer_em": int(row["em"]),
+                "delta_h": h_after - H_forest,
+                "answer_before": full_answer, "answer_after": after_answer,
+                "em_before": full_em, "em_after": after_em,
+                "f1_before": full_f1, "f1_after": after_f1,
+                "answer_changed": int(after_answer != full_answer),
+                "delta_em": after_em - full_em,
+                "delta_f1": after_f1 - full_f1,
+                "answer_em": int(row["em"]),
             })
 
         if qi % 50 == 49:
@@ -246,6 +309,11 @@ def main():
         "forest_edges_key": int(sum(e["delta_h"] > 0.01 for e in forest_edges)),
         "forest_edges_redundant": int(sum(abs(e["delta_h"]) <= 0.01 for e in forest_edges)),
         "forest_edges_harmful": int(sum(e["delta_h"] < -0.01 for e in forest_edges)),
+        "forest_edges_answer_changed": int(sum(e["answer_changed"] for e in forest_edges)),
+        "forest_edges_em_drop": int(sum(e["em_after"] < e["em_before"] for e in forest_edges)),
+        "forest_edges_key_but_answer_same": int(sum(e["delta_h"] > 0.01 and not e["answer_changed"] for e in forest_edges)),
+        "path_edges_answer_changed": int(sum(e["answer_changed"] for e in path_edges)),
+        "path_edges_em_drop": int(sum(e["em_after"] < e["em_before"] for e in path_edges)),
     }
     summary["info_redundancy_rate"] = summary["forest_edges_redundant"] / max(1, len(forest_edges))
     save(OUT / "edge_analysis_summary.json", summary)

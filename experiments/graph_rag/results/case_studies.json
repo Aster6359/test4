@@ -100,6 +100,15 @@
     "reader_h_before": 0.36323841235893695,
     "reader_h_after": 2.316903612586673,
     "delta_h": 1.953665200227736,
+    "answer_before": "University of Oxford",
+    "answer_after": "University",
+    "em_before": 1,
+    "em_after": 0,
+    "f1_before": 1.0,
+    "f1_after": 0.5,
+    "answer_changed": 1,
+    "delta_em": -1,
+    "delta_f1": -0.5,
     "answer_em": 1
    }
   ],
@@ -218,6 +227,15 @@
     "reader_h_before": 0.7592139913881771,
     "reader_h_after": 2.0896361930406884,
     "delta_h": 1.3304222016525111,
+    "answer_before": "Republican",
+    "answer_after": "United States Senate election",
+    "em_before": 0,
+    "em_after": 0,
+    "f1_before": 0.0,
+    "f1_after": 0.0,
+    "answer_changed": 1,
+    "delta_em": 0,
+    "delta_f1": 0.0,
     "answer_em": 1
    }
   ],

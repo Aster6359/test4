@@ -36,5 +36,10 @@
  "forest_edges_key": 132,
  "forest_edges_redundant": 35,
  "forest_edges_harmful": 179,
+ "forest_edges_answer_changed": 120,
+ "forest_edges_em_drop": 50,
+ "forest_edges_key_but_answer_same": 77,
+ "path_edges_answer_changed": 170,
+ "path_edges_em_drop": 54,
  "info_redundancy_rate": 0.10115606936416185
 }
