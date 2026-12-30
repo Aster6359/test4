@@ -1,0 +1,237 @@
+[
+ {
+  "id": "5a8bd9c95542997f31a41de2",
+  "note": "supporting_path",
+  "question": "At which university does the biographer of John Clare teach English Literature?",
+  "gold_answer": "University of Oxford",
+  "answer_type": "bridge",
+  "supporting_facts": [
+   [
+    "John Clare",
+    2
+   ],
+   [
+    "Jonathan Bate",
+    2
+   ]
+  ],
+  "selected_forest": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "selected_forest_reader_h": 0.3234305130628094,
+  "question_only_reader_h": 2.2014856299333303,
+  "reader_answer": "University of Oxford",
+  "answer_em": 1,
+  "path_id": 2,
+  "path": [
+   2,
+   6
+  ],
+  "path_nodes": [
+   {
+    "index": 2,
+    "title": "John Clare",
+    "sent_idx": 2,
+    "text": " His biographer Jonathan Bate states that Clare was \"the greatest labouring-class poet that England has ever produced."
+   },
+   {
+    "index": 6,
+    "title": "Jonathan Bate",
+    "sent_idx": 2,
+    "text": " He is Professor of English Literature at the University of Oxford, Provost of Worcester College, Oxford, and Honorary Fellow of Creativity at Warwick Business School."
+   }
+  ],
+  "path_support_hits": 2,
+  "path_reader_h": 0.36323841235893695,
+  "path_reader_gain": 1.8382472175743934,
+  "path_proxy_fz": 0.1907735498610284,
+  "hop_rows": [
+   {
+    "id": "5a8bd9c95542997f31a41de2",
+    "path_id": 2,
+    "hop": 1,
+    "node": 2,
+    "title": "John Clare",
+    "sent_idx": 2,
+    "support": 1,
+    "hop_count": 2,
+    "reader_h_before": 2.2014856299333303,
+    "reader_h_after": 2.316903612586673,
+    "reader_gain": -0.11541798265334258,
+    "proxy_fz_before": 0.0,
+    "proxy_fz_after": 0.09334541873501298,
+    "proxy_gain": 0.09334541873501298,
+    "answer_em": 1
+   },
+   {
+    "id": "5a8bd9c95542997f31a41de2",
+    "path_id": 2,
+    "hop": 2,
+    "node": 6,
+    "title": "Jonathan Bate",
+    "sent_idx": 2,
+    "support": 1,
+    "hop_count": 2,
+    "reader_h_before": 2.316903612586673,
+    "reader_h_after": 0.36323841235893695,
+    "reader_gain": 1.953665200227736,
+    "proxy_fz_before": 0.09334541873501298,
+    "proxy_fz_after": 0.1907735498610284,
+    "proxy_gain": 0.09742813112601542,
+    "answer_em": 1
+   }
+  ],
+  "path_edge_rows": [
+   {
+    "scope": "path",
+    "id": "5a8bd9c95542997f31a41de2",
+    "path_id": 2,
+    "hop": 1,
+    "parent": 2,
+    "child": 6,
+    "parent_title": "John Clare",
+    "child_title": "Jonathan Bate",
+    "child_sent_idx": 2,
+    "child_support": 1,
+    "path_len": 2,
+    "reader_h_before": 0.36323841235893695,
+    "reader_h_after": 2.316903612586673,
+    "delta_h": 1.953665200227736,
+    "answer_em": 1
+   }
+  ],
+  "all_paths": [
+   [
+    0
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "5ac4a94a5542996feb3fe92b",
+  "note": "correct_answer_but_path_not_supporting",
+  "question": "The winner of the 1984 United States Senate election in Maine took on what political role from 1997-2001?",
+  "gold_answer": "Secretary of Defense",
+  "answer_type": "bridge",
+  "supporting_facts": [
+   [
+    "United States Senate election in Maine, 1984",
+    0
+   ],
+   [
+    "William Cohen",
+    1
+   ]
+  ],
+  "selected_forest": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "selected_forest_reader_h": 0.11865905208523513,
+  "question_only_reader_h": 1.682215778453164,
+  "reader_answer": "Secretary of Defense",
+  "answer_em": 1,
+  "path_id": 2,
+  "path": [
+   4,
+   1
+  ],
+  "path_nodes": [
+   {
+    "index": 4,
+    "title": "United States Senate election in Maine, 2014",
+    "sent_idx": 0,
+    "text": "The 2014 United States Senate election in Maine took place on November 4, 2014."
+   },
+   {
+    "index": 1,
+    "title": "United States Senate election in Maine, 1984",
+    "sent_idx": 1,
+    "text": " Incumbent Republican U.S. Senator William Cohen won re-election to a second term."
+   }
+  ],
+  "path_support_hits": 0,
+  "path_reader_h": 0.7592139913881771,
+  "path_reader_gain": 0.9230017870649868,
+  "path_proxy_fz": 0.11013991756662159,
+  "hop_rows": [
+   {
+    "id": "5ac4a94a5542996feb3fe92b",
+    "path_id": 2,
+    "hop": 1,
+    "node": 4,
+    "title": "United States Senate election in Maine, 2014",
+    "sent_idx": 0,
+    "support": 0,
+    "hop_count": 2,
+    "reader_h_before": 1.682215778453164,
+    "reader_h_after": 2.0896361930406884,
+    "reader_gain": -0.4074204145875244,
+    "proxy_fz_before": 0.0,
+    "proxy_fz_after": 0.011492468403273684,
+    "proxy_gain": 0.011492468403273684,
+    "answer_em": 1
+   },
+   {
+    "id": "5ac4a94a5542996feb3fe92b",
+    "path_id": 2,
+    "hop": 2,
+    "node": 1,
+    "title": "United States Senate election in Maine, 1984",
+    "sent_idx": 1,
+    "support": 0,
+    "hop_count": 2,
+    "reader_h_before": 2.0896361930406884,
+    "reader_h_after": 0.7592139913881771,
+    "reader_gain": 1.3304222016525111,
+    "proxy_fz_before": 0.011492468403273684,
+    "proxy_fz_after": 0.11013991756662159,
+    "proxy_gain": 0.0986474491633479,
+    "answer_em": 1
+   }
+  ],
+  "path_edge_rows": [
+   {
+    "scope": "path",
+    "id": "5ac4a94a5542996feb3fe92b",
+    "path_id": 2,
+    "hop": 1,
+    "parent": 4,
+    "child": 1,
+    "parent_title": "United States Senate election in Maine, 2014",
+    "child_title": "United States Senate election in Maine, 1984",
+    "child_sent_idx": 1,
+    "child_support": 0,
+    "path_len": 2,
+    "reader_h_before": 0.7592139913881771,
+    "reader_h_after": 2.0896361930406884,
+    "delta_h": 1.3304222016525111,
+    "answer_em": 1
+   }
+  ],
+  "all_paths": [
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4,
+    1
+   ]
+  ]
+ }
+]

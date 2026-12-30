@@ -1,0 +1,73 @@
+{
+ "n_paths": 1614,
+ "n_hops": 1960,
+ "n_forest_edges": 346,
+ "n_path_edges": 346,
+ "pearson_proxy_reader_path": 0.09060278682853397,
+ "pearson_proxy_reader_hop": 0.16831144440557588,
+ "mean_reader_h_question_only": 1.0086594400881281,
+ "mean_reader_h_forest": 0.9709240958644609,
+ "mean_reader_h_reduction": 0.03773534422366723,
+ "gold_in_hypotheses_rate": 0.688,
+ "by_answer_correct": {
+  "0": {
+   "n": 958,
+   "mean_reader_h": 0.9671260697928336,
+   "mean_reader_gain": 0.08995027540699874,
+   "mean_proxy_fz": 0.10135937367369449,
+   "mean_support_hits": 0.5803757828810021
+  },
+  "1": {
+   "n": 656,
+   "mean_reader_h": 0.824359247419062,
+   "mean_reader_gain": 0.14606285348696393,
+   "mean_proxy_fz": 0.10674827281821725,
+   "mean_support_hits": 0.6844512195121951
+  }
+ },
+ "by_hop_support": {
+  "0": {
+   "n": 955,
+   "mean_reader_gain": 0.024328584003015238,
+   "mean_proxy_gain": 0.06793593548093864
+  },
+  "1": {
+   "n": 1005,
+   "mean_reader_gain": 0.15796596816365527,
+   "mean_proxy_gain": 0.1017416204615457
+  }
+ },
+ "by_hop_index": {
+  "1": {
+   "n": 1614,
+   "mean_reader_gain": 0.11916858076959305,
+   "mean_proxy_gain": 0.08691270111190186
+  },
+  "2": {
+   "n": 339,
+   "mean_reader_gain": -0.027281586251321027,
+   "mean_proxy_gain": 0.07763428581776889
+  },
+  "3": {
+   "n": 7,
+   "mean_reader_gain": -0.15714798508174624,
+   "mean_proxy_gain": 0.07628920875951052
+  }
+ },
+ "forest_edge_support": {
+  "0": {
+   "n": 206,
+   "mean_delta_h": -0.025383815681256257,
+   "key": 76,
+   "redundant": 30,
+   "deletion_lowers_h": 100
+  },
+  "1": {
+   "n": 140,
+   "mean_delta_h": 0.00872801145322478,
+   "key": 56,
+   "redundant": 5,
+   "deletion_lowers_h": 79
+  }
+ }
+}

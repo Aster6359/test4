@@ -1,0 +1,3 @@
+﻿id,note,question,gold_answer,path,path_reader_h,path_reader_gain,path_support_hits,answer_em
+5a8bd9c95542997f31a41de2,supporting_path,At which university does the biographer of John Clare teach English Literature?,University of Oxford,"[2, 6]",0.36323841235893695,1.8382472175743934,2,1
+5ac4a94a5542996feb3fe92b,correct_answer_but_path_not_supporting,The winner of the 1984 United States Senate election in Maine took on what political role from 1997-2001?,Secretary of Defense,"[4, 1]",0.7592139913881771,0.9230017870649868,0,1

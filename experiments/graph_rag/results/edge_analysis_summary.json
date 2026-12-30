@@ -1,0 +1,40 @@
+{
+ "questions": 500,
+ "mean_reader_h_forest": 0.9709240958644609,
+ "mean_reader_h_question_only": 1.0086594400881281,
+ "mean_reader_entropy_reduction_forest": 0.03773534422366723,
+ "mean_support_f1": 0.5998164502164502,
+ "mean_path_len": 1.488,
+ "mean_near_duplicate": 0.0016666666666666666,
+ "gold_in_hypotheses_rate": 0.688,
+ "forest_edge": {
+  "n": 346,
+  "mean": -0.011581342274240805,
+  "median": -0.012234639400187541,
+  "std": 0.39418447785308247
+ },
+ "path_edge": {
+  "n": 346,
+  "mean": -0.028670581315738065,
+  "median": -0.020397284684552125,
+  "std": 0.5299967430139019
+ },
+ "hop_reader_gain": {
+  "n": 1960,
+  "mean": 0.09285183455477199,
+  "median": -0.0006192961531235443,
+  "std": 0.6645173662120507
+ },
+ "hop_proxy_gain": {
+  "n": 1960,
+  "mean": 0.0852699729327295,
+  "median": 0.08204692993839789,
+  "std": 0.04732486673192981
+ },
+ "forest_edges_support_mean_delta": 0.00872801145322478,
+ "forest_edges_nonsupport_mean_delta": -0.025383815681256257,
+ "forest_edges_key": 132,
+ "forest_edges_redundant": 35,
+ "forest_edges_harmful": 179,
+ "info_redundancy_rate": 0.10115606936416185
+}
